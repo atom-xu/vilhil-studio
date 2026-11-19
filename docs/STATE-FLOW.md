@@ -102,3 +102,7 @@ Provider 入口：`apps/editor/app/proposal-demo/page.tsx`（`<DeviceRenderModeP
 
 - 2026-04-23: 补充 DeviceRenderMode 渲染模式分层说明。
 - 2026-04-17: 新增状态流文档，统一场景/子系统/设备/楼层事件流。
+
+## Studio 运维发布生命周期（2026-11-20）
+
+应用部署流为：干净构建与原生资源清单 → 独立候选（最多两个在线进程）→ 候选业务验收 → 旧冷备离机归档校验 → Studio Nginx 平滑切换 → 正式 HTTPS 校验 → 原当前版排空并停止为冷备 → 已归档旧冷备退役 → PM2 主/备清单读回。切换或收束失败恢复原当前版和入口，停止候选。稳态一版常驻、上一版冷备，只保留两个 release 目录；与项目内容版本、演示房间状态和业务数据库分别管理。实现与操作边界见 `STUDIO-RELEASE-LIFECYCLE.md`。
